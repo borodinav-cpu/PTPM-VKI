@@ -1,0 +1,33 @@
+# Виртуальное окружение
+venv/
+ENV/
+env/
+.venv/
+
+# Кэш компиляции Python
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Логи (создаются при запуске)
+Logs/
+src/Logs/
+*.log
+
+# Локальные БД, создаваемые приложением
+registrations.db
+*.db
+*.sqlite
+*.sqlite3
+
+# Локальные системные файлы ОС
+.DS_Store
+Thumbs.db
+
+# IDE / служебные файлы
+.idea/
+.vscode/
+~$*
+*.swp
+*.swo

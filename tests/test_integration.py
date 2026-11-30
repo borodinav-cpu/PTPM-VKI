@@ -200,9 +200,15 @@ class TestIntegrationLoggingAndMain(unittest.TestCase):
     """Интеграция: логирование, main, безопасность логов (маскирование паролей)."""
 
     def _close_root_handlers(self):
-        """Закрыть handlers корневого логгера (Windows держит файлы открытыми)."""
+        """Закрыть handlers корневого логгера (Windows держит файлы открытыми).
+
+        Handlers, помеченные _run_tests_keep (используются run_tests.py для
+        суммарного лога), не трогаем.
+        """
         root = logging.getLogger()
         for handler in list(root.handlers):
+            if getattr(handler, "_run_tests_keep", False):
+                continue
             root.removeHandler(handler)
             handler.close()
 

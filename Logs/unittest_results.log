@@ -1,0 +1,70 @@
+Протокол суммарного прогона unittest (ЛР3)
+Дата: 2026-12-14 11:05:54
+Длительность: 0.207s
+Всего: 33 | Успешно: 33 | Провалено: 0 | Ошибок: 0 | Пропущено: 0
+==============================================================================
+test_add_failed_result_with_error_message (tests.test_database.TestDatabase.test_add_failed_result_with_error_message)
+Неуспешный результат сохраняется с текстом ошибки. ... ok
+test_add_then_get_roundtrip (tests.test_database.TestDatabase.test_add_then_get_roundtrip)
+Добавление данных -> получение той же записи. ... ok
+test_add_with_same_key_replaces_record (tests.test_database.TestDatabase.test_add_with_same_key_replaces_record)
+Повторное добавление с тем же ключом обновляет запись. ... ok
+test_context_manager_closes_connection (tests.test_database.TestDatabase.test_context_manager_closes_connection)
+Контекст-менеджер открывает и закрывает соединение. ... ok
+test_delete_missing_returns_false (tests.test_database.TestDatabase.test_delete_missing_returns_false)
+Удаление несуществующей записи -> False, без ошибок. ... ok
+test_delete_removes_record (tests.test_database.TestDatabase.test_delete_removes_record)
+Удаление данных по ключу. ... ok
+test_file_database_persists (tests.test_database.TestDatabase.test_file_database_persists)
+Файловая БД (не :memory:) сохраняет данные между соединениями. ... ok
+test_get_missing_returns_none (tests.test_database.TestDatabase.test_get_missing_returns_none)
+Нет записи -> None. ... ok
+test_identification_by_full_triple (tests.test_database.TestDatabase.test_identification_by_full_triple)
+Запись идентифицируется по тройке; отличие в любом поле -> другая запись. ... ok
+test_schema_contains_required_fields (tests.test_database.TestDatabase.test_schema_contains_required_fields)
+Одна запись содержит 5 полей из ТЗ; PK по тройке (логин, пароль, подтверждение). ... ok
+test_existing_data_taken_from_db_validator_not_called (tests.test_integration.TestIntegrationControllerFlow.test_existing_data_taken_from_db_validator_not_called)
+Интеграция: запись есть в БД -> результат берётся из БД, валидатор не вызывается. ... ok
+test_invalid_data_computed_stored_and_error_sent (tests.test_integration.TestIntegrationControllerFlow.test_invalid_data_computed_stored_and_error_sent)
+Интеграция: невалидные данные -> ошибка вычислена, сохранена в БД, отправлена заглушке. ... ok
+test_new_valid_data_computed_saved_and_sent (tests.test_integration.TestIntegrationControllerFlow.test_new_valid_data_computed_saved_and_sent)
+Интеграция: нет записи в БД -> вычисление, сохранение в БД, отправка во внешний сервис. ... ok
+test_controller_exception_is_logged_and_reraised (tests.test_integration.TestIntegrationLoggingAndMain.test_controller_exception_is_logged_and_reraised)
+Неуспешный сценарий: исключение логируется и пробрасывается дальше. ... ok
+test_logging_setup_writes_file_and_masks_passwords (tests.test_integration.TestIntegrationLoggingAndMain.test_logging_setup_writes_file_and_masks_passwords)
+Сквозное логирование: файл создаётся; пароли в логах замаскированы. ... ok
+test_main_wires_components_and_runs_end_to_end (tests.test_integration.TestIntegrationLoggingAndMain.test_main_wires_components_and_runs_end_to_end)
+Интеграция main(): собирает зависимости, запускает сценарий, возвращает результат. ... ok
+test_console_input_patched_and_external_notifier_stubbed (tests.test_integration.TestIntegrationWithInputPatchAndStubNotifier.test_console_input_patched_and_external_notifier_stubbed)
+Заглушки: ввод пользователя через patch('builtins.input'), отправка — stub Notifier. ... ok
+test_db_cache_with_patched_input_second_call_hits_db (tests.test_integration.TestIntegrationWithInputPatchAndStubNotifier.test_db_cache_with_patched_input_second_call_hits_db)
+Повторный запрос с теми же данными: второй раз из БД, input вызывается снова. ... ok
+test_abstract_method_body_raises_not_implemented (tests.test_notifier.TestNotifier.test_abstract_method_body_raises_not_implemented) ... ok
+test_default_address (tests.test_notifier.TestNotifier.test_default_address) ... ok
+test_interface_is_abstract_base_class (tests.test_notifier.TestNotifier.test_interface_is_abstract_base_class)
+Notifier — абстрактный базовый класс (abc); нельзя инстанцировать. ... ok
+test_mail_notifier_is_notifier (tests.test_notifier.TestNotifier.test_mail_notifier_is_notifier) ... ok
+test_send_can_be_replaced_by_test_stub (tests.test_notifier.TestNotifier.test_send_can_be_replaced_by_test_stub)
+Отправка данных на внешний сервер подменяется тестовой заглушкой (mock). ... ok
+test_send_is_simulation_no_network (tests.test_notifier.TestNotifier.test_send_is_simulation_no_network)
+send() только имитирует передачу данных: запоминает сообщение, возвращает True. ... ok
+test_abstract_method_body_raises_not_implemented (tests.test_user_interface.TestUserInterface.test_abstract_method_body_raises_not_implemented)
+Тело абстрактного метода поднимает NotImplementedError при прямом вызове. ... ok
+test_console_implementation_is_user_interface (tests.test_user_interface.TestUserInterface.test_console_implementation_is_user_interface) ... ok
+test_console_implementation_uses_input (tests.test_user_interface.TestUserInterface.test_console_implementation_uses_input)
+ConsoleUserInterface получает данные через input(); ввод подменён заглушкой. ... ok
+test_custom_stub_implementation (tests.test_user_interface.TestUserInterface.test_custom_stub_implementation)
+Собственная тестовая заглушка реализует интерфейс и подменяет ввод. ... ok
+test_interface_is_abstract_base_class (tests.test_user_interface.TestUserInterface.test_interface_is_abstract_base_class)
+UserInterface — абстрактный базовый класс (abc); нельзя инстанцировать. ... ok
+test_delegates_to_lab2_validate_registration (tests.test_validation.TestRegistrationValidator.test_delegates_to_lab2_validate_registration)
+Изоляция: метод зовёт src.validator.validate_registration; можно замокать. ... ok
+test_exactly_one_public_method (tests.test_validation.TestRegistrationValidator.test_exactly_one_public_method)
+Класс содержит ровно один публичный метод. ... ok
+test_invalid_registration_returns_false_and_reason (tests.test_validation.TestRegistrationValidator.test_invalid_registration_returns_false_and_reason) ... ok
+test_valid_registration_returns_true_and_empty_message (tests.test_validation.TestRegistrationValidator.test_valid_registration_returns_true_and_empty_message) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.207s
+
+OK

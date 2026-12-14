@@ -10,7 +10,7 @@ class TestConverterDo(unittest.TestCase):
 
     def test_range_ge_100_7_returns_1000(self):
         self.assertEqual(Converter.do(100.7), 1000)  # нижняя граница диапазона
-        self.assertEqual(Converter.do(150.3), 1000)
+        self.assertEqual(Converter.do(160), 1000)
         self.assertEqual(Converter.do(999.9), 1000)
 
     # --- Диапазон (0; 100.7) -> целая часть (отбрасывание дробной части) ---
